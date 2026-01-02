@@ -1,5 +1,6 @@
 package calculator.service;
 
+import calculator.validator.InputValidator;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -9,6 +10,8 @@ public class InputParser {
     private static final String SUB_DELIMITER = ":";
     private static final String CUSTOM_DELIMITER_PREFIX = "//";
     private static final String CUSTOM_DELIMITER_SUFFIX = "\\n";
+
+    private InputValidator inputValidator = new InputValidator();
 
     public List<Integer> parseInput(String input) {
         List<Integer> result = new ArrayList<>();
@@ -24,7 +27,9 @@ public class InputParser {
         String[] tokens = input.split(DEFAULT_DELIMITER);
 
         for (String token : tokens) {
-            result.add(Integer.parseInt(token));
+            int number = Integer.parseInt(token);
+            inputValidator.validateNumber(number);
+            result.add(number);
         }
 
         return result;
