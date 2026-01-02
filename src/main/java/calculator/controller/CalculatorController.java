@@ -1,7 +1,9 @@
 package calculator.controller;
 
+import calculator.domain.Calculator;
 import calculator.service.InputParser;
 import calculator.view.InputView;
+import java.util.List;
 
 public class CalculatorController {
 
@@ -11,6 +13,8 @@ public class CalculatorController {
     public void run() {
         inputView.printInputMessage();
         String input = inputView.readInput();
-        System.out.println(inputParser.parseInput(input));
+        List<Integer> numbers = inputParser.parseInput(input);
+        Calculator calculator = new Calculator(numbers);
+        System.out.println(calculator.sum());
     }
 }
