@@ -42,6 +42,7 @@ public class InputParser {
             int endIndex = input.indexOf(CUSTOM_DELIMITER_SUFFIX);
 
             String customDelimiter = input.substring(startIndex + CUSTOM_DELIMITER_PREFIX.length(), endIndex);
+            inputValidator.validateCustomDelimiter(customDelimiter);
             delimiters.add(customDelimiter);
             return input.substring(endIndex + CUSTOM_DELIMITER_SUFFIX.length());
         }

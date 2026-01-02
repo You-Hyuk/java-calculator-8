@@ -13,7 +13,7 @@ public class InputValidator {
     }
 
     public void validateCustomDelimiter(String customDelimiter) {
-
+        validateCustomDelimiterLength(customDelimiter);
     }
 
     public int validateInteger(String input) {
@@ -35,6 +35,12 @@ public class InputValidator {
             if (input.endsWith(delimiter)) {
                 throw new IllegalArgumentException();
             }
+        }
+    }
+
+    private void validateCustomDelimiterLength(String customDelimiter) {
+        if (customDelimiter.length() != 1) {
+            throw new IllegalArgumentException();
         }
     }
 }
