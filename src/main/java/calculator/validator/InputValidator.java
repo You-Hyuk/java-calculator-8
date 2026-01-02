@@ -14,6 +14,14 @@ public class InputValidator {
 
     }
 
+    public int validateInteger(String input) {
+        try {
+            return Integer.parseInt(input);
+        } catch (RuntimeException exception) {
+            throw new IllegalArgumentException();
+        }
+    }
+
     private void validatePositiveNumber(int number) {
         if (number <= 0) {
             throw new IllegalArgumentException();

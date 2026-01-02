@@ -27,7 +27,7 @@ public class InputParser {
         String[] tokens = input.split(DEFAULT_DELIMITER);
 
         for (String token : tokens) {
-            int number = Integer.parseInt(token);
+            int number = inputValidator.validateInteger(token);
             inputValidator.validateNumber(number);
             result.add(number);
         }
