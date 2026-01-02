@@ -10,4 +10,8 @@ public class InputView {
         System.out.println(INPUT_MESSAGE);
     }
 
+    public String readInput() {
+        return Console.readLine();
+    }
+
 }

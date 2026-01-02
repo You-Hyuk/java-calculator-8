@@ -8,5 +8,7 @@ public class CalculatorController {
 
     public void run() {
         inputView.printInputMessage();
+        String input = inputView.readInput();
+        System.out.println(input);
     }
 }
