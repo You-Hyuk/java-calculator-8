@@ -6,13 +6,19 @@ import java.util.List;
 public class InputParser {
 
     private static final String DEFAULT_DELIMITER = ",";
-    private List<String> replaceDelimiters = List.of(":");
+    private static final String SUB_DELIMITER = ":";
+    private static final String CUSTOM_DELIMITER_PREFIX = "//";
+    private static final String CUSTOM_DELIMITER_SUFFIX = "\\n";
 
     public List<Integer> parseInput(String input) {
         List<Integer> result = new ArrayList<>();
+        List<String> delimiters = new ArrayList<>();
+        delimiters.add(SUB_DELIMITER);
 
-        for (String replaceDelimiter : replaceDelimiters) {
-            input.replace(replaceDelimiter, DEFAULT_DELIMITER);
+        input = addCustomDelimiter(input, delimiters);
+
+        for (String delimiter : delimiters) {
+            input = input.replace(delimiter, DEFAULT_DELIMITER);
         }
 
         String[] tokens = input.split(DEFAULT_DELIMITER);
@@ -22,5 +28,18 @@ public class InputParser {
         }
 
         return result;
+    }
+
+    private String addCustomDelimiter(String input, List<String> delimiters) {
+        if (input.startsWith(CUSTOM_DELIMITER_PREFIX) && input.contains(CUSTOM_DELIMITER_SUFFIX)) {
+            int startIndex = input.indexOf(CUSTOM_DELIMITER_PREFIX);
+            int endIndex = input.indexOf(CUSTOM_DELIMITER_SUFFIX);
+
+            String customDelimiter = input.substring(startIndex + CUSTOM_DELIMITER_PREFIX.length(), endIndex);
+            delimiters.add(customDelimiter);
+            return input.substring(endIndex + CUSTOM_DELIMITER_SUFFIX.length());
+        }
+
+        return input;
     }
 }
