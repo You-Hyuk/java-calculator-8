@@ -14,6 +14,7 @@ public class InputValidator {
 
     public void validateCustomDelimiter(String customDelimiter) {
         validateCustomDelimiterLength(customDelimiter);
+        validateCustomDelimiterFormat(customDelimiter);
     }
 
     public int validateInteger(String input) {
@@ -40,6 +41,12 @@ public class InputValidator {
 
     private void validateCustomDelimiterLength(String customDelimiter) {
         if (customDelimiter.length() != 1) {
+            throw new IllegalArgumentException();
+        }
+    }
+
+    private void validateCustomDelimiterFormat(String customDelimiter) {
+        if (customDelimiter.chars().allMatch(Character::isLetterOrDigit)) {
             throw new IllegalArgumentException();
         }
     }
