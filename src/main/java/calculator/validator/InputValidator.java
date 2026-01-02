@@ -1,9 +1,11 @@
 package calculator.validator;
 
+import java.util.List;
+
 public class InputValidator {
 
-    public void validateInput(String input) {
-
+    public void validateInput(String input, List<String> delimiters) {
+        validateEndsWithDelimiter(input, delimiters);
     }
 
     public void validateNumber(int number) {
@@ -25,6 +27,14 @@ public class InputValidator {
     private void validatePositiveNumber(int number) {
         if (number <= 0) {
             throw new IllegalArgumentException();
+        }
+    }
+
+    private void validateEndsWithDelimiter(String input, List<String> delimiters) {
+        for (String delimiter : delimiters) {
+            if (input.endsWith(delimiter)) {
+                throw new IllegalArgumentException();
+            }
         }
     }
 }

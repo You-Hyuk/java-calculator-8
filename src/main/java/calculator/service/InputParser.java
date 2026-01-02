@@ -15,10 +15,11 @@ public class InputParser {
 
     public List<Integer> parseInput(String input) {
         List<Integer> result = new ArrayList<>();
-        List<String> delimiters = new ArrayList<>();
-        delimiters.add(SUB_DELIMITER);
+        List<String> delimiters = new ArrayList<>(List.of(DEFAULT_DELIMITER, SUB_DELIMITER));
 
         input = addCustomDelimiter(input, delimiters);
+
+        inputValidator.validateInput(input, delimiters);
 
         for (String delimiter : delimiters) {
             input = input.replace(delimiter, DEFAULT_DELIMITER);
